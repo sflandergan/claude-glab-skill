@@ -53,11 +53,11 @@ export GITLAB_HOST=gitlab.example.org  # for self-hosted
 # 1. Ensure branch is pushed
 git push -u origin feature-branch
 
-# 2. Create MR
-glab mr create --title "Add feature" --description "Implements X"
+# 2. Create MR (always remove source branch after merge)
+glab mr create --remove-source-branch --title "Add feature" --description "Implements X"
 
 # With reviewers and labels
-glab mr create --title "Fix bug" --reviewer=alice,bob --label="bug,urgent"
+glab mr create --remove-source-branch --title "Fix bug" --reviewer=alice,bob --label="bug,urgent"
 ```
 
 ### Reviewing Merge Requests
@@ -160,13 +160,14 @@ glab api --method POST projects/:id/issues --field title="Bug" --field descripti
 3. **Link MRs to issues** using "Closes #123" in MR description
 4. **Lint CI config** before pushing: `glab ci lint`
 5. **Check repository context** when commands fail: `git remote -v`
+6. **Always use `--remove-source-branch`** when creating merge requests to keep the repository clean
 
 ## Common Commands Quick Reference
 
 **Merge Requests:**
 - `glab mr list --assignee=@me` - Your assigned MRs
 - `glab mr list --reviewer=@me` - MRs for you to review
-- `glab mr create` - Create new MR
+- `glab mr create --remove-source-branch` - Create new MR and remove source branch after merge
 - `glab mr checkout <number>` - Test MR locally
 - `glab mr approve <number>` - Approve MR
 - `glab mr merge <number>` - Merge approved MR
